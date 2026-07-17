@@ -1,5 +1,0 @@
-﻿@tailwindcss/base;
-@tailwindcss/components;
-@tailwindcss/utilities;
-html { scroll-behavior: smooth; }
-body { background-color: #F8FAFC; color: #1E293B; font-family: system-ui, sans-serif; }
