@@ -1,13 +1,5 @@
-@tailwindcss/base;
+﻿@tailwindcss/base;
 @tailwindcss/components;
 @tailwindcss/utilities;
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #F8FAFC;
-  color: #1E293B;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-}
+html { scroll-behavior: smooth; }
+body { background-color: #F8FAFC; color: #1E293B; font-family: system-ui, sans-serif; }
