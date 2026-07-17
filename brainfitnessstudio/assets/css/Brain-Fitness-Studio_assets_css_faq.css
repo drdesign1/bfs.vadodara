@@ -1,0 +1,185 @@
+/* ==========================================================================
+   FAQ Accordion Custom Theme Styling Rules (Desktop + Mobile Impressive Layout)
+   ========================================================================== */
+.faq-category-block {
+    margin-bottom: 40px;
+}
+
+.category-heading {
+    color: var(--primary-blue);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 5px solid var(--secondary-sky-blue);
+    font-weight: 800;
+}
+
+.faq-accordion-item {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 16px; /* Smooth rounded corners */
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(23, 37, 84, 0.02);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Question Box layout */
+.faq-question-trigger {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background-color: var(--white);
+    gap: 15px; /* Spacing between text and icon */
+    user-select: none;
+    -webkit-tap-highlight-color: transparent; /* Removes blue flash on mobile tap */
+}
+
+.faq-question-trigger span {
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    flex: 1;
+}
+
+/* Beautiful Animated Rounded Circle Icon Instead of raw plus text */
+.accordion-icon {
+    width: 32px;
+    height: 32px;
+    background-color: var(--light-background);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--orange-accent);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, color 0.3s;
+    flex-shrink: 0;
+}
+
+/* Hover Interactivity states */
+.faq-question-trigger:hover {
+    background-color: rgba(248, 250, 252, 0.7);
+}
+
+.faq-question-trigger:hover .accordion-icon {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Active Open panel transitions */
+.faq-accordion-item.active {
+    border-color: var(--secondary-sky-blue);
+    box-shadow: 0 12px 25px rgba(6, 182, 212, 0.08);
+    transform: translateY(-2px); /* Premium slight lifting effect */
+}
+
+.faq-accordion-item.active .faq-question-trigger {
+    background-color: rgba(6, 182, 212, 0.03);
+}
+
+.faq-accordion-item.active .accordion-icon {
+    transform: rotate(45deg); /* Rotates plus to cross perfectly */
+    background-color: var(--secondary-sky-blue);
+    color: var(--white);
+}
+
+/* Smooth collapsing panel animation container */
+.faq-answer-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: var(--white);
+}
+
+/* Fallback default state just in case script delays */
+.faq-accordion-item.active .faq-answer-panel {
+    max-height: max-content; 
+}
+
+.faq-answer-panel p {
+    padding: 0 24px 22px 24px;
+    color: var(--dark-text);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Bullet Points lists styling within answers */
+.faq-inner-list {
+    list-style: none;
+    padding: 0 24px 22px 30px;
+    margin: 0;
+}
+
+.faq-inner-list li {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.faq-inner-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   💥 HIGHLY IMPRESSIVE MOBILE RESPONSIVE OVERRIDES (Max 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .faq-category-block {
+        margin-bottom: 30px;
+    }
+
+    .category-heading {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        padding-left: 10px;
+        border-left-width: 4px;
+    }
+
+    .faq-accordion-item {
+        border-radius: 12px; /* Marginally sharper corners for mobile alignment */
+        margin-bottom: 10px;
+    }
+
+    /* Optimized Touch Padding for Mobile screens */
+    .faq-question-trigger {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+
+    .faq-question-trigger span {
+        font-size: 0.98rem; /* Slightly smaller font for mobile screens readability */
+        font-weight: 700;
+    }
+
+    /* Slightly smaller toggle button to save horizontal space */
+    .accordion-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 1.1rem;
+    }
+
+    .faq-answer-panel p {
+        padding: 0 18px 18px 18px;
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+
+    .faq-inner-list {
+        padding: 0 18px 18px 24px;
+    }
+
+    .faq-inner-list li {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+}
